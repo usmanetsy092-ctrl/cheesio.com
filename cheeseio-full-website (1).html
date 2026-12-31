@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheeseio Jaranwala | Order food on WhatsApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#10503a;--y:#ffc533;--ink:#17231d;--soft:#f1f5ee;--line:#dde4da}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#fff;color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:8px}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--soft);border-radius:14px}
+.w{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:64px 0}
+.tint{background:var(--soft)}
+.promo{background:var(--y);text-align:center;font-weight:700;padding:8px 16px;font-size:.9rem}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:70px}
+.logo{font-size:1.7rem;font-weight:800;color:var(--g)}
+nav{display:flex;gap:20px;font-weight:500}
+.btn{display:inline-block;background:var(--g);color:#fff;border:2px solid var(--g);border-radius:99px;padding:10px 22px;font:700 .95rem "DM Sans",sans-serif;cursor:pointer}
+.alt{background:var(--y);border-color:var(--y);color:var(--ink)}
+.line{background:transparent;color:inherit;border-color:currentColor}
+.hero{background:var(--g);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:0 0 16px}
+.hero .btn{margin:22px 8px 0 0}
+.collage{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:200px 200px;gap:12px}
+.collage img:first-child{grid-row:span 2}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.feat{padding:24px 0}
+.feat b{display:block;font-size:1.05rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 0}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;font:500 .95rem "DM Sans",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--g);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.item{display:flex;gap:16px;padding:12px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.item .pic{width:120px;height:130px;flex:none;border:0;padding:0;background:none;cursor:zoom-in}
+.item h3{font-size:1.2rem}
+.item p{font-size:.92rem;color:#56645c}
+.item .btn,.card .btn{padding:6px 16px;margin-top:8px}
+.price{display:block;font-weight:700;font-size:.9rem;color:var(--g)}
+.card{background:#fff;border-radius:22px;padding:14px;border:1px solid var(--line)}
+.card .ph{height:210px;margin-bottom:12px}
+.about .ph{height:420px}
+ul.ticks{list-style:"✓  ";padding-left:20px;margin:18px 0}
+.media img{height:340px}
+.center{text-align:center}
+.box{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff}
+iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:18px}
+label{display:block;font-weight:700;font-size:.9rem;margin-top:12px}
+input,textarea{width:100%;font:inherit;border:1px solid #b9c4bb;border-radius:12px;padding:10px;margin-top:4px;background:#fff}
+footer{background:var(--ink);color:#e8efe9;padding:48px 0 110px}
+footer a{display:block}
+dialog{border:0;border-radius:22px;padding:24px;width:min(440px,92vw);max-height:90vh;color:var(--ink)}
+dialog::backdrop{background:#0b1a12b3}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row button{width:34px;height:34px;border-radius:50%;border:1px solid var(--g);background:#fff;cursor:pointer;font-size:1.1rem}
+.x{float:right;border:0;background:none;font-size:1.6rem;cursor:pointer}
+.err{color:#b3261e;font-weight:700}
+.wa{position:fixed;right:18px;bottom:18px;z-index:6;box-shadow:0 6px 20px #0003}
+.bar{display:none}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media(max-width:860px){.two{grid-template-columns:1fr}header nav{display:none}.about .ph{height:300px}
+.bar{display:flex;position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:12px 4px;z-index:6;font-weight:700;font-size:.85rem}.bar button{border:0;background:none;font:inherit;color:var(--g)}.wa{bottom:66px}}
+</style>
+</head>
+<body id="home">
+<div class="promo">Now taking orders on WhatsApp, every day till 1 AM</div>
+<header><div class="w">
+ <a class="logo" href="#home">cheeseio</a>
+ <nav><a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#about">About</a><a href="#media">Media</a><a href="#location">Location</a><a href="#contact">Suggestions</a></nav>
+ <button class="btn" data-cart>Cart (<span class="count">0</span>)</button>
+</div></header>
+
+<section class="hero"><div class="w two">
+ <div>
+  <p class="status" style="color:var(--y);font-weight:700"></p>
+  <h1>Big flavour, extra cheesy, made to share</h1>
+  <p>Pasta, burgers, wings and platters in Jaranwala. Dine in with us or get it delivered home.</p>
+  <a class="btn alt" href="#menu">Explore menu</a><a class="btn line" href="https://wa.me/923034031111" target="_blank" rel="noopener">Order on WhatsApp</a>
+ </div>
+ <div class="collage"><img data-img="1568901346375-23c9450c58cd" alt="Cheeseburger"><img data-img="1555949258-eb67b1ef0ceb" alt="Penne pasta"><img data-img="1766589221324-656419e4c844" alt="Crispy chicken wings"></div>
+</div></section>
+
+<div class="tint"><div class="w four feat">
+ <div><b>Home delivery</b>Across Jaranwala</div><div><b>Dine in</b>Water Works Road</div><div><b>Open late</b>2 PM to 1 AM</div><div><b>Easy ordering</b>Straight to WhatsApp</div>
+</div></div>
+
+<section id="menu"><div class="w">
+ <h2>What are you craving?</h2><p>Pick your favourites, then send the whole order in one message.</p>
+ <div class="tabs" id="tabs"></div><div class="menu" id="list"></div>
+</div></section>
+
+<section id="deals" class="tint"><div class="w">
+ <h2>Combos for company</h2><p>Sample combos. We confirm the final deal and price on WhatsApp.</p>
+ <div class="four" id="dealList" style="margin-top:24px"></div>
+</div></section>
+
+<section id="about"><div class="w two about">
+ <div class="ph"><img loading="lazy" data-img="1694853651800-3e9b4aa96a42" alt="Trays of food on a table"></div>
+ <div><h2>Your neighbourhood table in Jaranwala</h2>
+  <p>Cheeseio is on Water Works Road. Come by with family or friends, or send us your order and eat at home.</p>
+  <ul class="ticks"><li>Dine in and delivery</li><li>Open seven days a week</li><li>Order directly on WhatsApp</li></ul>
+  <a class="btn" href="https://wa.me/923034031111" target="_blank" rel="noopener">Chat with us</a></div>
+</div></section>
+
+<section id="media" class="tint"><div class="w">
+ <h2>From plate to screen</h2><p>Videos are coming soon.</p>
+ <div class="four media" style="margin-top:24px"><img loading="lazy" data-img="1550547660-d9450f859349" alt="Burger on a tray"><img loading="lazy" data-img="1546549032-9571cd6b27df" alt="Pasta on a plate"><img loading="lazy" data-img="1573080496219-bb080dd4f877" alt="Fries"></div>
+</div></section>
+
+<section id="reviews"><div class="w center">
+ <h2>What guests say</h2>
+ <p style="font-size:1.3rem"><b>3.9 out of 5</b> from 294 ratings on Google (December 2026)</p>
+ <p style="margin-top:18px"><a class="btn line" href="https://maps.app.goo.gl/tttNvyMNdsoYy8tv8" target="_blank" rel="noopener">Read reviews or write yours</a></p>
+</div></section>
+
+<section id="location" class="tint"><div class="w two">
+ <div><h2>Find us</h2>
+  <div class="box"><b>Address</b><br>Water Works Road, Jaranwala<br><br><b>Phone and WhatsApp</b><br><a href="tel:+923034031111">0303 4031111</a><br><br><b>Hours</b><br>Monday to Sunday, 2 PM to 1 AM<br><br><b>Delivery</b><br>Jaranwala. Confirm your area when ordering.</div>
+  <p style="margin-top:16px"><a class="btn" href="https://maps.app.goo.gl/tttNvyMNdsoYy8tv8" target="_blank" rel="noopener">Get directions</a></p></div>
+ <iframe loading="lazy" title="Map showing Cheeseio" src="https://www.google.com/maps?q=31.3393037,73.4186345&z=16&output=embed"></iframe>
+</div></section>
+
+<section id="payment"><div class="w center">
+ <h2>Easy payment</h2><p>Account details are shared on WhatsApp when we confirm your order.</p>
+ <div class="four" style="margin-top:24px"><div class="box"><h3>Cash</h3>Pay when you receive</div><div class="box"><h3>Easypaisa</h3>Ask us for the account</div><div class="box"><h3>JazzCash</h3>Ask us for the account</div></div>
+</div></section>
+
+<section id="contact" class="tint"><div class="w two">
+ <div><h2>Tell us anything</h2><p>A question, a suggestion or a special request for your next visit.</p></div>
+ <form class="box" id="suggest">
+  <label>Your name<input name="Name" required></label><label>Phone number<input name="Phone" type="tel"></label><label>Your address<input name="Address"></label><label>Message<textarea name="Message" rows="3" required></textarea></label>
+  <p style="margin-top:16px"><button class="btn">Send on WhatsApp</button></p>
+ </form>
+</div></section>
+
+<section class="center" style="background:var(--y)"><div class="w"><h2>Hungry already?</h2><a class="btn" href="#menu">Start your order</a></div></section>
+
+<footer><div class="w four">
+ <div><span class="logo" style="color:var(--y)">cheeseio</span><p>Pasta, burgers, wings and more in Jaranwala.</p></div>
+ <div><b>Quick links</b><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#about">About us</a><a href="#location">Location</a></div>
+ <div><b>Contact</b><a href="tel:+923034031111">0303 4031111</a>Water Works Road, Jaranwala<br>Daily, 2 PM to 1 AM</div>
+ <div>Demo design awaiting Cheeseio’s approval. Photos are stock images from Unsplash.</div>
+</div></footer>
+
+<a class="btn alt wa" href="https://wa.me/923034031111" target="_blank" rel="noopener">WhatsApp</a>
+<div class="bar"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#deals">Deals</a><button data-cart>Cart (<span class="count">0</span>)</button><a href="#contact">Suggestions</a></div>
+
+<dialog id="size"><button class="x" data-close aria-label="Close">×</button><h3>Choose your size</h3><p id="sizeName"></p><div id="sizes"></div></dialog>
+<dialog id="view"><button class="x" data-close aria-label="Close">×</button><img id="big" alt=""></dialog>
+<dialog id="cart"><button class="x" data-close aria-label="Close">×</button><h3>Your order</h3><div id="lines"></div><p><b class="total"></b></p>
+ <p style="margin-top:12px"><button class="btn" id="next">Continue</button> <button class="btn line" id="clear">Clear cart</button></p></dialog>
+<dialog id="checkout"><button class="x" data-close aria-label="Close">×</button><h3>Almost there</h3>
+ <form id="order"><label>Full name<input name="Name" required></label><label>Phone number<input name="Phone" type="tel" required></label><label>Delivery address<input name="Address" required></label><label>Special instructions (optional)<textarea name="Note" rows="2"></textarea></label>
+ <p style="margin:14px 0"><b class="total"></b></p><button class="btn">Confirm and send on WhatsApp</button></form></dialog>
+
+<script>
+// EDIT MENU: [category, name, description, photo id, [[size, price]]]. Price 0 shows "Price on WhatsApp".
+const MENU=[
+["Pasta","Crunchy Pasta F1","Creamy pasta with a crisp topping.","1555949258-eb67b1ef0ceb",[["Regular",0],["Large",0]]],
+["Burgers","Chicken Burger","Juicy chicken in a soft bun.","1550547660-d9450f859349",[["",0]]],
+["Wings","Hot Wings","Crispy, spicy, served with dip.","1766589221324-656419e4c844",[["",0]]],
+["Steaks","Steak and Fries","A hearty plate for big appetites.","1600891964092-4316c288032e",[["",0]]],
+["Fries","French Fries","Golden, salted and hot.","1573080496219-bb080dd4f877",[["Regular",0],["Large",0]]],
+["Platters","Platter #1","A mix made for sharing.","1767065703660-7f14b6e29210",[["",0]]]];
+const DEALS=[
+["Deal","Duo Deal","2 burgers with fries.","1568901346375-23c9450c58cd",[["",0]]],
+["Deal","Pasta and Wings","One pasta with a plate of wings.","1546549032-9571cd6b27df",[["",0]]],
+["Deal","Family Table","Platter, fries and drinks.","1562967914-608f82629710",[["",0]]]];
+
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const src=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
+const money=p=>p?"Rs. "+p:"Price on WhatsApp";
+const wa=t=>window.open("https://wa.me/923034031111?text="+encodeURIComponent(t),"_blank","noopener");
+const cart=new Map();
+all("[data-img]").forEach(i=>i.src=src(i.dataset.img,800));
+
+function total(){
+ const items=[...cart.values()];
+ if(!items.length)return"Total: Rs. 0";
+ return items.every(i=>i.price)?"Total: Rs. "+items.reduce((s,i)=>s+i.price*i.q,0):"Total: confirmed on WhatsApp";
+}
+function draw(){
+ const box=$("#lines");box.textContent=cart.size?"":"Your cart is empty. Add something from the menu.";
+ let n=0;
+ cart.forEach((it,key)=>{
+  n+=it.q;
+  const r=document.createElement("div");r.className="row";
+  r.innerHTML=`<span>${key}<span class="price">${money(it.price)}</span></span><span><button aria-label="Remove one">−</button> ${it.q} <button aria-label="Add one">+</button></span>`;
+  const [a,b]=r.querySelectorAll("button");
+  a.onclick=()=>{if(--it.q<1)cart.delete(key);draw()};b.onclick=()=>{it.q++;draw()};
+  box.append(r);
+ });
+ all(".count").forEach(e=>e.textContent=n);all(".total").forEach(e=>e.textContent=total());
+ $("#next").disabled=!n;
+}
+function add(name,size,price){
+ const key=size?`${name} (${size})`:name,it=cart.get(key)||{price,q:0};
+ it.q++;cart.set(key,it);draw();
+}
+function pick([,name,,,opts],btn){
+ if(opts.length<2){add(name,...opts[0]);btn.textContent="Added, add more";return}
+ $("#sizeName").textContent=name;
+ $("#sizes").replaceChildren(...opts.map(([s,p])=>{
+  const b=document.createElement("button");b.className="btn line";b.style.margin="12px 8px 0 0";b.textContent=`${s}: ${money(p)}`;
+  b.onclick=()=>{add(name,s,p);$("#size").close()};return b}));
+ $("#size").showModal();
+}
+function card(item,deal){
+ const [cat,name,desc,id,opts]=item,el=document.createElement("article");
+ el.className=deal?"card":"item";el.dataset.cat=cat;
+ const pic=deal?`<div class="ph"><img loading="lazy" src="${src(id,700)}" alt="${name}"></div>`:`<button class="pic" aria-label="View ${name} photo"><img loading="lazy" src="${src(id,300)}" alt="${name}"></button>`;
+ el.innerHTML=`${pic}<div><h3>${name}</h3><p>${desc}</p><span class="price">${money(opts[0][1])}</span><button class="btn add">Add to cart</button></div>`;
+ el.querySelector(".add").onclick=e=>pick(item,e.target);
+ const z=el.querySelector(".pic");if(z)z.onclick=()=>{$("#big").src=src(id,1000);$("#big").alt=name;$("#view").showModal()};
+ return el;
+}
+$("#list").append(...MENU.map(m=>card(m)));
+$("#dealList").append(...DEALS.map(d=>card(d,true)));
+["All",...new Set(MENU.map(m=>m[0]))].forEach((c,i)=>{
+ const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",!i);
+ b.onclick=()=>{all("#tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));all(".item").forEach(x=>x.style.display=c==="All"||x.dataset.cat===c?"":"none")};
+ $("#tabs").append(b);
+});
+all("[data-cart]").forEach(b=>b.onclick=()=>$("#cart").showModal());
+all("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#clear").onclick=()=>{cart.clear();draw()};
+$("#next").onclick=()=>{$("#cart").close();$("#checkout").showModal()};
+const fields=f=>[...new FormData(f)].filter(([,v])=>v.trim()).map(([k,v])=>`${k}: ${v.trim()}`).join("\n");
+$("#order").onsubmit=e=>{
+ e.preventDefault();
+ if(!cart.size)return;
+ const list=[...cart].map(([k,i])=>`${i.q} x ${k}`).join("\n");
+ wa(`New order for Cheeseio\n\n${list}\n${total()}\n\n${fields(e.target)}`);
+};
+$("#suggest").onsubmit=e=>{e.preventDefault();wa("Message for Cheeseio\n\n"+fields(e.target))};
+const h=(new Date().getUTCHours()+5)%24;
+$(".status").textContent=h>=14||h<1?"We’re open now":"We open at 2 PM";
+draw();
+</script>
+</body>
+</html>
